@@ -1,0 +1,22 @@
+
+** LAB 5 - Per-VLAN Spanning-Tree PVST
+
+vlan 10 // Create VLAN 10
+
+vlan 20 // Create VLAN 20
+
+interface fa0/3 // Selects unused port to force VLAN 10 activity
+
+switchport mode access // Set port as access mode
+
+switchport access vlan 10 // Assigns the port to VLAN 10
+
+interface range fa0/1 - 2 // Select trunk ports between switches
+
+switchport mode trunk // Enable trunk mode
+
+switchport trunk allowed vlan 10,20 // Allow VLAN 10 and 20 on trunk
+
+spanning-tree vlan 10 priority 4096 // Set SW1 as Root Bridge for VLAN 10
+
+spanning-tree vlan 20 priority 4096 // Set SW2 as Root Bridge for VLAN 20

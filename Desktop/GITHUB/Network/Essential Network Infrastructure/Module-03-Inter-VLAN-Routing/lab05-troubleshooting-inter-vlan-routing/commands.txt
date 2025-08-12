@@ -1,0 +1,9 @@
+** LAB 05
+
+show vlan brief           # Displays VLANs and port assignments on the switch
+
+show interfaces trunk     # Shows trunk port status and allowed VLANs
+
+show ip interface brief   # Lists interfaces and their IP status on the router
+
+show running-config | section interface g0/0  # Displays config related to router physical and subinterfaces

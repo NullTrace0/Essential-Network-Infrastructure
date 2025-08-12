@@ -1,0 +1,24 @@
+**LAB 02
+
+vlan 10                           // Create VLAN 10
+
+switchport mode access           // Set port as access mode
+
+switchport access vlan 10        // Assign port to VLAN 10
+
+switchport mode trunk            // Enable trunking on switch port
+
+interface g0/0.10		// `interface g0/0.10`: Creates a subinterface under physical interface g0/0. The number (.10) is a logical identifier and typically matches the VLAN ID.
+
+encapsulation dot1Q 10           // Tag subinterface with VLAN 10
+
+ip address 192.168.10.1 255.255.255.0   // VLAN 10 gateway
+
+no shutdown                      // Enable main interface (required for subinterfaces)
+
+do show vlan brief                // View VLANs and port assignments (executed from router/switch)
+
+show interfaces trunk             // Verify trunking status
+
+ping [destination IP]            // Test connectivity between hosts or to gateways
+

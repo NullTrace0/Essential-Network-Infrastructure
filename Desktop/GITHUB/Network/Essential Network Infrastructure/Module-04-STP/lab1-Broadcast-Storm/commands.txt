@@ -1,0 +1,7 @@
+** LAB 1 - Broadcast Storm
+
+enable // Enters privileged EXEC mode
+
+configure terminal // Enters global configuration mode
+
+no spanning-tree vlan 1 // Disables STP for VLAN 1 to allow Layer 2 loop simulation

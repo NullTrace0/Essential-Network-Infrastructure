@@ -1,0 +1,18 @@
+**LAB 01
+
+vlan 10           // Create VLAN 10
+
+interface f0/1                  //access int f0/1
+
+switchport mode access         // Set port as access mode
+
+switchport access vlan 10      // Assign port to VLAN 10
+
+ip address 192.168.10.1 255.255.255.0   // Set IP for VLAN gateway
+
+no shutdown                             // Enable interface
+
+show vlan brief       // Show VLANs and assigned ports
+
+ping [destination IP] // Test connectivity between devices
+

@@ -1,0 +1,9 @@
+** LAB 4 - Portfast and BPDU Guard
+
+interface fa0/4 // Selects the port connected to a PC or end host
+
+spanning-tree portfast // Enables PortFast to skip STP delay
+
+- BPDU Guard – Not supported in Packet Tracer (no effect):
+
+spanning-tree bpduguard enable // Intended to protect edge ports from BPDUs

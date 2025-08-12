@@ -1,0 +1,21 @@
+enable                          // Enter privileged EXEC mode
+configure terminal              // Enter global configuration mode
+
+interface gig0/0/1              // Select the router interface connected to the switch
+ip address 192.168.10.1 255.255.255.0    // Assign IP address to the interface
+no shutdown                     // Enable the interface
+exit                            // Return to global config mode
+
+ip dhcp excluded-address 192.168.10.1 192.168.10.10   // Exclude addresses from the DHCP pool
+
+ip dhcp pool SWITCH_LAN         // Create a DHCP pool named SWITCH_LAN
+network 192.168.10.0 255.255.255.0     // Define the network for DHCP allocation
+default-router 192.168.10.1     // Set the default gateway for DHCP clients
+dns-server 8.8.8.8              // Set the DNS server address for DHCP clients
+exit                            // Exit DHCP pool configuration
+
+show ip interface brief         // Check interface status and IP assignments
+
+
+
+

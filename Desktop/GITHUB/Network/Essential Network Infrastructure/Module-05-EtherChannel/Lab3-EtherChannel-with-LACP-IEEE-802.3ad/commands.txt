@@ -1,0 +1,21 @@
+** LAB 03 - EtherChannel with LACP IEEE 802.3ad
+
+interface range fa0/1 - 3 // Select physical interfaces to be part of the EtherChannel
+
+switchport mode access // Set interfaces to access mode (Layer 2)
+
+switchport access vlan 10// Assign VLAN 10 to physical ports
+
+channel-group 1 mode active// Enable LACP in active mode to negotiate aggregation
+
+interface port-channel 1 // Configure the logical Port-Channel interface
+
+// === Verification Commands ===
+
+show etherchannel summary // Check if the EtherChannel is up and using LACP
+
+show interfaces port-channel 1 // Show details of the logical port-channel interface
+
+show running-config | section interface // Verify interface configurations
+
+show spanning-tree // Show how STP treats the port-channel

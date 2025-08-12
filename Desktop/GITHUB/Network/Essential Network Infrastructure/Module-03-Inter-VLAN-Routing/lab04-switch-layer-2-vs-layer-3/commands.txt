@@ -1,0 +1,13 @@
+
+** LAB 03 and LAB 04
+
+ip routing                        // Enable Layer 3 routing on the switch
+
+interface vlan 20
+
+ip address 192.168.20.1 255.255.255.0   // SVI acting as gateway for VLAN 20
+
+no shutdown				// Bring SVI interface up
+
+show ip interface brief           // Show status of SVIs and interfaces
+

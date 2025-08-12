@@ -1,0 +1,8 @@
+
+** LAB 2 - STP Root Bridge Election
+
+enable // Enters privileged EXEC mode
+
+configure terminal // Enters global configuration mode
+
+spanning-tree vlan 1 priority 4096 // Sets a lower STP priority to influence Root Bridge election (default is 32768)

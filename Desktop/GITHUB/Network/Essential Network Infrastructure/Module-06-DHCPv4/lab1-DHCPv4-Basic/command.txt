@@ -1,0 +1,17 @@
+interface [name] // enter interface configuration mode
+
+ip address [ip] [mask] // assign IP address and subnet mask to an interface
+
+no shutdown // enable the interface
+
+ip dhcp excluded-address [start] [end] // exclude addresses from the DHCP pool
+
+ip dhcp pool [name] // create and name a DHCP pool
+
+network [ip] [mask] // define the network served by the DHCP pool
+
+default-router [ip] // specify the default gateway for DHCP clients
+
+dns-server [ip] // specify the DNS server to assign via DHCP
+
+ping [ip] // test network connectivity

@@ -1,0 +1,20 @@
+** LAB 4 - EtherChannel Trunking
+
+interface range fa0/1 - 2           // Select physical interfaces for EtherChannel
+switchport mode trunk              // Enable trunking on physical interfaces
+switchport trunk allowed vlan 10   // Allow VLAN 10 through trunk
+switchport trunk native vlan 99    // Set native VLAN to 99 to avoid mismatch with default (1)
+channel-group 1 mode on            // Add interfaces to EtherChannel in static mode
+exit                               // Exit to global config
+
+interface port-channel 1           // Enter the logical EtherChannel interface
+switchport mode trunk              // Enable trunking on port-channel
+switchport trunk allowed vlan 10   // Allow VLAN 10 through port-channel
+switchport trunk native vlan 99    // Set native VLAN on port-channel to match physical ports
+exit                               // Exit config mode
+
+interface fa0/3                    // Select interface connected to PC
+switchport mode access             // Set as access port (required for VLAN membership)
+switchport access vlan 10          // Assign VLAN 10 to access port
+exit                               // Exit config mode
+__________________________________________________________________________________________________

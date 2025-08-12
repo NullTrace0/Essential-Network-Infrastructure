@@ -1,0 +1,29 @@
+** LAB 1 - Basic EtherChannel Setup Static Mode
+
+interface range fa0/1 - 4 // Select the interfaces to bundle (Fa0/1 and Fa0/4)
+
+channel-group 1 mode on // Create a static EtherChannel group (mode "on")
+
+show etherchannel summary // Check EtherChannel status and protocol
+
+show running-config | section interface // View current config of all interfaces (to verify port-channel and physical ports)
+
+show spanning-tree // Display STP info and see how it handles the Port-Channel
+
+no channel-group 1 mode on // Remove the EtherChannel group from selected interfaces (if needed for testing)
+ports
+
+channel-group 1 mode active// Enable LACP in active mode to negotiate aggregation
+
+interface port-channel 1 // Configure the logical Port-Channel interface
+
+// === Verification Commands ===
+
+show etherchannel summary // Check if the EtherChannel is up and using LACP
+
+show interfaces port-channel 1 // Show details of the logical port-channel interface
+
+show running-config | section interface // Verify interface configurations
+
+show spanning-tree // Show how STP treats the port-channel
+

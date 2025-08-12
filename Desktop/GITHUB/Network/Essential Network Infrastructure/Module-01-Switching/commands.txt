@@ -1,0 +1,1 @@
+show mac address-table // Displays the switch's MAC address table, showing which MAC addresses are associated with which ports

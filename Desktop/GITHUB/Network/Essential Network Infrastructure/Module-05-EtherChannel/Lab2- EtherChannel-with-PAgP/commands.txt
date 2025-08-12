@@ -1,0 +1,20 @@
+** LAB 2 - EtherChannel with PAgP
+
+interface range fa0/1 - 2 // Select interfaces Fa0/1 and Fa0/2 for EtherChannel
+
+switchport mode access // Set interfaces to access mode
+
+switchport access vlan 10 // Assign VLAN 10 to the ports
+
+channel-group 1 mode desirable // Configure PAgP in desirable mode (actively negotiates)
+
+interface port-channel 1 // Configure the Port-Channel interface
+
+
+// === Verification Commands ===
+
+show etherchannel summary // Check EtherChannel status and protocol (should show PAgP)
+
+show pagp neighbor // Attempt to view PAgP neighbors (not supported in Packet Tracer)
+
+show running-config | section interface // View interface config details

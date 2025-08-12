@@ -1,0 +1,25 @@
+show vlan brief // Displays a brief summary of VLANs configured on the switch
+
+vlan [number] // Creates or selects a VLAN by its number
+
+name [vlan name] // Assigns a name to the selected VLAN
+
+interface f0/1 // Enters interface FastEthernet 0/1 configuration mode
+
+switchport mode access // Sets the interface as an access port (non-trunk)
+
+switchport access vlan 10 // Assigns VLAN 10 to the access port
+
+switchport mode trunk // Sets the interface as a trunk port
+
+switchport trunk native vlan 30 // Defines VLAN 30 as the native VLAN on the trunk port
+
+switchport trunk allowed vlan 10,20 // Allows VLANs 10 and 20 traffic on the trunk port
+
+end // Exits configuration mode and returns to privileged EXEC mode
+
+enable // Enters privileged EXEC mode
+
+ping [IP address] // Tests connectivity to a network device
+
+exit // Exits from the current mode or session

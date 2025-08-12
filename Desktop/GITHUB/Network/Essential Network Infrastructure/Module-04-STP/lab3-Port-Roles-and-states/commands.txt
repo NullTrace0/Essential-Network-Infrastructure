@@ -1,0 +1,5 @@
+** LAB 3 - Port Roles and States
+
+enable // Enters privileged EXEC mode
+
+show spanning-tree vlan 1 // Displays STP details including port roles and port states
